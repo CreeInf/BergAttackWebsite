@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Players</title>
+    <link rel="stylesheet" href="./player.css">
+</head>
+<body>
+    <h1 id="players-count">We are<strong> Players</strong></h1>
+
+    <div id="players-container">
+
+    </div>
+    <script>
+
+        const players = new Map([
+            ['CreeInf', { since: 'BA1', avatar: '../assets/playerheads/CreeInfHead.png' }],
+            ['Questgast', { since: 'BA1', avatar: '../assets/playerheads/player/Questgast.png' }],
+            ['Rapi057088', { since: 'BA1', avatar: '../assets/playerheads/player/Rapi05.png' }],
+
+            ['FaMa207', { since: 'BA2', avatar: '../assets/playerheads/FaMa207.png' }],
+            ['Sir_SoSoKing', { since: 'BA2', avatar: '../assets/playerheads/Sir_SoSoKing.png' }],
+
+            ['Fussel_MMK', { since: 'BA4', avatar: '../assets/playerheads/Fussel_MMK.png' }],
+            ['Mika4611', { since: 'BA4', avatar: '../assets/playerheads/Mika4611.png' }],
+
+            ['SpeziMax', { since: 'BA5', avatar: '../assets/playerheads/player/SpeziMax.png' }],
+            ['Maccaronypingu', { since: 'BA5', avatar: '../assets/playerheads/player/Maccaronypingu.png' }],
+            ['Lyki_Minecraft', { since: 'BA5', avatar: '../assets/playerheads/player/Lyki_Minecraft.png' }],
+            ['NoxCraft_0401', { since: 'BA5', avatar: '../assets/playerheads/player/NoxCraft_0401.png' }],
+            ['ThomasSchelbey69', { since: 'BA5', avatar: '../assets/playerheads/player/ThomasSchelbey69.png' }],
+            ['Zakdiebone', { since: 'BA5', avatar: '../assets/playerheads/player/Zakdiebone.png' }],
+
+
+            ['Gamerfreddy', { since: 'BA6', avatar: '../assets/playerheads/player/Gamerfreddy.png' }],
+            ['Holy_Oli', { since: 'BA6', avatar: '../assets/playerheads/player/Holy_Oli.png' }],
+            ['Tifi_Time', { since: 'BA6', avatar: '../assets/playerheads/player/Tifi_Time.png' }],
+            ['Getibossss', { since: 'BA6', avatar: '../assets/playerheads/player/Getibossss.png' }],
+            ['7zeno', { since: 'BA6', avatar: '../assets/playerheads/player/7zeno.png' }],
+            ['reserved: Sascha', { since: 'BA6', avatar: '../assets/playerheads/player/Sascha.png' }],
+            ['Erkanbaun', { since: 'BA6', avatar: '../assets/playerheads/player/Erkanbaun.png' }],
+            ['43felix10', { since: 'BA6', avatar: '../assets/playerheads/player/43felix10.png' }],
+            ['Bockwurst_15', { since: 'BA6', avatar: '../assets/playerheads/player/Bockwurst_15.png' }],
+            ['Jinx765', { since: 'BA6', avatar: '../assets/playerheads/player/Jinx765.png' }],
+            ['Ben7jo', { since: 'BA6', avatar: '../assets/playerheads/player/Ben7jo.png' }],
+            ['Ray_Gay161', { since: 'BA6', avatar: '../assets/playerheads/player/Ray_Gay161.png' }],
+            ['reserved: Jonny', { since: 'BA6', avatar: '../assets/playerheads/player/Jonny.png' }]
+
+
+        ]);
+
+        document.getElementById('players-count').innerHTML = `We are <strong>${players.size}</strong> Players`;
+
+        document.getElementById('players-container').innerHTML = Array.from(players.entries()).map(([name, { since, avatar }]) => `
+            <div class="player-card">
+                <img src="${avatar}" alt="${name}" width="50" height="50">
+                <h3>${name}</h3>
+                <p>${since}</p>
+            </div>
+        `).join('');
+
+    </script>
+</body>
+</html>

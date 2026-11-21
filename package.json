@@ -1,0 +1,24 @@
+{
+  "name": "bergattackwebsite",
+  "version": "1.0.0",
+  "description": "Die Berg Attach Website",
+  "main": "header-loader.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite --host 0.0.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CreeInf/BergAttackWebsite.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/CreeInf/BergAttackWebsite/issues"
+  },
+  "homepage": "https://github.com/CreeInf/BergAttackWebsite#readme",
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

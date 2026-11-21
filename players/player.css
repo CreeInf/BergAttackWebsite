@@ -1,0 +1,29 @@
+    .player-card {
+        display: flex;
+        flex-direction: row;
+
+        border: 1.5px solid black;
+        border-radius: 5px;
+
+    }
+
+    h3, p {
+       height: 5px;
+    }
+
+    .player-card:hover {
+        display: flex;
+        flex-direction: row;
+
+        border: 1px solid red;
+        border-radius: px;
+        transform: scale(1.005);
+        transition: transform 0.5s;
+
+    }
+
+    #players-container {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
