@@ -2,10 +2,8 @@ Allgemeine: [
     "Jeder Spieler soll eine schöne Zeit auf diesem Server haben können. // 1. Dieses Recht darf nur von einem Admin verweigert werden, um eine Bestrafung durchzusetzen.",
     "Für Trolls, Pranks und Roleplay-Aktionen kann man nicht gebannt werden. Wer jedoch von Trolls, Pranks etc. in Ruhe gelassen werden will, muss andere in Ruhe lassen, wenn die Person dies deutlich kommuniziert hat.",
     "Den Server zu laggen kann zu einer Bestrafung führen.",
-    "Stehlen ist verboten, jedoch ist Stibitzen erlaubt. Wer jedoch nicht gestibitzt werden will, darf nicht bestohlen werden, wenn diese Person dies deutlich kommuniziert hat. // 1. Spielerköpfe sind von dieser Regel ausgenommen. // 2. Aus Shulkerkisten klauen ist komplett verboten hier gilt auch Absatz (1) nicht.",
+    "Stehlen ist verboten, jedoch ist Stibitzen erlaubt. Wer jedoch nicht gestibitzt werden will, darf nicht bestohlen werden, wenn diese Person dies deutlich kommuniziert hat. // 1. Spielerköpfe sind von dieser Regel ausgenommen.",
     "Cheats, Botting, Seedcracking und Seedmaps sind verboten (Lucas, wir schauen auf dich!).",
-    "Achtet darauf, dass eure Base genügend Abstand zu anderen Basen hat. Wenn ihr euch unsicher seid, fragt einen Admin oder die Person, deren Base in der Nähe ist.",
-    "Das Claimen von Basen/Territorien erfolgt mit Schildern.",
     "Wir behalten uns vor, die Regeln zu ändern.",
     "Das Weitergeben der IP-Adresse auf jegliche Weise ist untersagt und wird mit einem Rauswurf aus der Season oder sogar aus dem Projekt sowie einer Geldbuße von 50 €/50 CHF bestraft.",
     "Durch das Betreten des Servers stimmt man den Serverregeln und den zukünftigen Änderungen zu.",
@@ -13,7 +11,18 @@ Allgemeine: [
     "Das Benutzen von unerlaubten Modifikationen ist untersagt. Unerlaubte Modifikationen sind alle, die auf der Mod-Blacklist (unter Downloads auffindbar) stehen. (Es wird ein Modpack von uns zum Download angeboten, mit dem man gut spielen kann; alle darin enthaltenen Mods sind erlaubt, ausgenommen die Einstellungen, die auf der Blacklist stehen – diese sind nicht aktiviert.) // 1. Library-Mods sind immer erlaubt.",
     "BergAttack 3 existiert nicht!!!",
     "Jeder Spieler hat das Recht Veto gegen eine Regelen einzulegen, es dann wird über deren änderung/entfernung abgestimmt. Außer bei den Bedingunen aus Abs.1-2 // 1. Wenn die Regel unentfernbar ist kann die Regel nur geändert werden. // 2. Wenn die Regel unänderbar ist kann die Regel nicht entfert werden und nicht geändert werden.",
-    "Jeder Spieler kann eine neue Regel vorschlagen, das Admin/Orga-Team entscheidet dann ob diese Regel hinzugefügt wird, eine Abstimmung gemacht wird oder ob sie nicht hinzugefügt wird."
+    "Jeder Spieler kann eine neue Regel vorschlagen, das Admin/Orga-Team entscheidet dann ob diese Regel hinzugefügt wird, eine Abstimmung gemacht wird oder ob sie nicht hinzugefügt wird.",
+    "Das umgehen von Strafen ist verboten."        
+];
+
+Grundstueck_Regln: [
+    "Das Claimen von Basen/Territorien erfolgt mit Schildern.",
+    "Ein Grundstück kann nicht von mehreren Personen im besitz sein.",
+    "Man darf kein zu großeses Grundstück claimen.(Also nicht so wie Nox mit 1500 Blöcken Radius. Wenn ihr unsicher seid obs zu groß ist kann man einen Admin fragen)",
+    "Man darf nur ungeclaimtes gebiet claimen.",
+    "Eure Base muss genügend Abstand zu anderen Basen haben. Wenn ihr euch unsicher seid, fragt einen Admin oder die Person, deren Base in der Nähe ist.",
+    "Nur der Besitzer des Grundstückes kann jemanden erlauben auf seinem Grundstück zu bauen.",
+    "Man kann kein Algemeines Hausverbot ausprechen. // 1. Man kann jedoch einer einzelnen Person Hausverbot geben, doch dies auch nur auf begenzte Zeit."
 ];
 
 PvP_Regeln: [
@@ -21,8 +30,7 @@ PvP_Regeln: [
     "Massskilling, Spawntrapping und AFK-Kills sind untersagt (hierzu gelten hohe Strafen).",
     "Einen Spieler hunten ohne dessen einverständiss ist strengsstens verboten",
     "Dass absichtliche und mehrfache Totem poppen durch eine PvP Aktion ist verboten",
-    "Es ist kein PvP Server!",
-    "Wärden eines PvP Ditox ist PvP jeglicher art verboten!"
+    "Es ist kein PvP Server!"
 ];
 
 Shopping_District: [
@@ -44,8 +52,7 @@ Serversprecher_Regeln: [
 
 Ingame_Chat: [
     "Bleibt immer freundlich zueinander und bewahrt den nötigen Respekt.",
-    "Keine sexistischen oder anzüglichen Nachrichten.",
-    "Spamen ist untersagt!"
+    "Keine sexistischen oder anzüglichen Nachrichten."
 ];
 
 Whatsapp_Gruppenregeln: [
