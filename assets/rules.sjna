@@ -21,7 +21,8 @@ PvP_Regeln: [
     "Massskilling, Spawntrapping und AFK-Kills sind untersagt (hierzu gelten hohe Strafen).",
     "Einen Spieler hunten ohne dessen einverständiss ist strengsstens verboten",
     "Dass absichtliche und mehrfache Totem poppen durch eine PvP Aktion ist verboten",
-    "Es ist kein PvP Server!"
+    "Es ist kein PvP Server!",
+    "Wärden eines PvP Ditox ist PvP jeglicher art verboten!"
 ];
 
 Shopping_District: [
