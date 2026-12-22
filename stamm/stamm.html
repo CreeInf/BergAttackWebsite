@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spieler-Netzwerk</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: white;
+      font-family: sans-serif;
+    }
+
+    svg {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    line {
+      stroke: #aaa;
+      stroke-width: 1.2px;
+    }
+
+    .node circle {
+      fill: #111;
+      stroke: #ddd;
+      stroke-width: 1px;
+    }
+
+    .node:not(.central) circle {
+      r: 27px;
+    }
+
+    .node.central circle {
+      r: 68px;
+    }
+
+    .node text {
+      fill: white;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+
+    .node.central text {
+      font-size: 12px;
+    }
+
+  </style>
+</head>
+<body>
+  <svg></svg>
+
+  <script>
+    // Hier deine Spieler eintragen.
+    // "stammtVonSSSpieler" muss genau dem Namen eines anderen Spielers entsprechen.
+    const spieler = [
+
+  { name: "CreeInf", stammtVonSpieler: "", connectedToCreeInf: false },
+
+  { name: "Fussel_MMK", stammtVonSpieler: "CreeInf", connectedToCreeInf: false },
+  { name: "FaMa207", stammtVonSpieler: "CreeInf", connectedToCreeInf: false },
+  { name: "Questgast", stammtVonSpieler: "CreeInf", connectedToCreeInf: false },
+  { name: "Rapi057088", stammtVonSpieler: "CreeInf", connectedToCreeInf: false },
+  { name: "Sir_SoSoKing", stammtVonSpieler: "CreeInf", connectedToCreeInf: false },
+  { name: "Getibossss", stammtVonSpieler: "CreeInf", connectedToCreeInf: false },
+  { name: "Brocko", stammtVonSpieler: "CreeInf", connectedToCreeInf: false },
+  { name: "Mika4611", stammtVonSpieler: "CreeInf", connectedToCreeInf: false },
+  { name: "_Lykes", stammtVonSpieler: "CreeInf", connectedToCreeInf: false },
+  { name: "SpeziMax13", stammtVonSpieler: "Mika4611", connectedToCreeInf: true },
+  { name: "Gamerfreddy", stammtVonSpieler: "Mika4611", connectedToCreeInf: true },
+  { name: "Erkanbaun", stammtVonSpieler: "Mika4611", connectedToCreeInf: false },
+  { name: "7zeno", stammtVonSpieler: "SpeziMax13", connectedToCreeInf: false },
+  { name: "Thomas-Schelbey69", stammtVonSpieler: "Fussel_MMK", connectedToCreeInf: false },
+  { name: "Macceronypingu", stammtVonSpieler: "Fussel_MMK", connectedToCreeInf: true },
+  { name: "Zakdiebone", stammtVonSpieler: "Macceronypingu", connectedToCreeInf: true },
+  { name: "Jinx765", stammtVonSpieler: "Zakdiebone", connectedToCreeInf: true },
+  { name: "Ben7jo", stammtVonSpieler: "Zakdiebone", connectedToCreeInf: false },
+  { name: "Jonny", stammtVonSpieler: "FaMa207", connectedToCreeInf: true },
+  { name: "RayGay161", stammtVonSpieler: "_Lykes", connectedToCreeInf: true },
+  { name: "sacat", stammtVonSpieler: "RayGay161", connectedToCreeInf: false },
+  { name: "NoxCrafter", stammtVonSpieler: "_Lykes", connectedToCreeInf: true },
+  { name: "Holy_Oli", stammtVonSpieler: "NoxCrafter", connectedToCreeInf: false },
+  { name: "Tifi_Time", stammtVonSpieler: "Holy_Oli", connectedToCreeInf: false },
+  { name: "Bockwurst_15", stammtVonSpieler: "Tifi_Time", connectedToCreeInf: false },
+
+];
+
+
+
+
+    const zentralerName = "CreeInf";
+
+    // Kopien der Einträge erstellen, da D3 die Knoten während der Simulation verändert.
+    const nodes = spieler.map(person => ({ ...person }));
+
+    // Verbindungen anhand der Liste erstellen.
+    const links = [];
+
+    for (const person of spieler) {
+      // Eine gestrichelte Linie von diesem Spieler zu CreeInf,
+      // wenn connectedToCreeInf true ist.
+      if (person.name !== zentralerName && person.connectedToCreeInf) {
+        links.push({
+          source: person.name,
+          target: zentralerName,
+          gestrichelt: true
+        });
+      }
+
+      // Eine durchgezogene Linie zum Spieler in stammtVonSSSpieler.
+      if (person.stammtVonSpieler) {
+        links.push({
+          source: person.name,
+          target: person.stammtVonSpieler,
+          gestrichelt: false
+        });
+      }
+    }
+
+    const svg = d3.select("svg");
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    const simulation = d3.forceSimulation(nodes)
+      .force(
+        "link",
+        d3.forceLink(links)
+          .id(person => person.name)
+          .distance(100)
+      )
+      .force("charge", d3.forceManyBody().strength(-500))
+      .force("center", d3.forceCenter(width / 2, height / 2))
+      .force("collide", d3.forceCollide(35));
+
+    const link = svg.append("g")
+      .selectAll("line")
+      .data(links)
+      .join("line")
+      .attr("stroke-dasharray", connection =>
+        connection.gestrichelt ? "3,4" : null
+      );
+
+    const node = svg.append("g")
+      .selectAll("g")
+      .data(nodes)
+      .join("g")
+      .attr("class", person =>
+        person.name === zentralerName ? "node central" : "node"
+      )
+      .call(
+        d3.drag()
+          .on("start", (event, person) => {
+            if (!event.active) simulation.alphaTarget(0.3).restart();
+            person.fx = person.x;
+            person.fy = person.y;
+          })
+          .on("drag", (event, person) => {
+            person.fx = event.x;
+            person.fy = event.y;
+          })
+          .on("end", (event, person) => {
+            if (!event.active) simulation.alphaTarget(0);
+
+            const fragment = window.location.hash.slice(1);
+            if (fragment == "goofy"){
+              person.fx = person.x;
+              person.fy = person.y;
+            }else {
+              person.fx = null;
+              person.fy = null;
+            }
+
+          })
+      );
+
+    node.append("circle")
+      .attr("r", 22);
+
+    node.append("text")
+      .text(person => person.name);
+
+    simulation.on("tick", () => {
+      link
+        .attr("x1", connection => connection.source.x)
+        .attr("y1", connection => connection.source.y)
+        .attr("x2", connection => connection.target.x)
+        .attr("y2", connection => connection.target.y);
+
+      node.attr(
+        "transform",
+        person => `translate(${person.x},${person.y})`
+      );
+    });
+
+    window.addEventListener("resize", () => {
+      simulation.force(
+        "center",
+        d3.forceCenter(window.innerWidth / 2, window.innerHeight / 2)
+      );
+
+      simulation.alpha(0.4).restart();
+    });
+  </script>
+</body>
+</html>
