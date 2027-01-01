@@ -57,6 +57,83 @@
         color: var(--text-dim);
         pointer-events: none;
     }
+
+    .download-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Dialog-Fenster */
+#downloadhelper {
+    width: min(90vw, 28rem);
+    max-width: none;
+    padding: 1.5rem;
+    border: 1px solid var(--accent);
+    border-radius: 1rem;
+    background: var(--background, #fff);
+    box-shadow: 0 1.25rem 4rem rgb(0 0 0 / 25%);
+}
+
+#downloadhelper::backdrop {
+    backdrop-filter: blur(3px);
+}
+
+#downloadhelper h2 {
+    margin: 0 0 1.25rem;
+    color: var(#000000);
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+#downloadhelper button {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    margin-top: 0.65rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.6rem;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+#downloadhelper[open] {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+}
+
+
+#downloadhelper button:hover {
+    background: var(--accent);
+    color: var(--background, #fff);
+}
+
+@media (max-width: 480px) {
+    .download-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #openDownload {
+        width: 100%;
+    }
+}
+
+#downloadhelper button[hidden] {
+    display: none !important;
+}
+
+
 </style>
 <body>
         <div id="header"></div>
@@ -65,12 +142,240 @@
         <main class="downloads-content">
           <div class="download-buttons">
             <a class="download-link" href="Mod-Blacklist.pdf" target="_blank">Mod Blacklist</a>
-            <span class="download-link" href="BergAttack6.noriskpack" download>BergAttack6 Modpack (NRC)</span>
-            <span class="download-link" href="BergAttack6 Performance.noriskpack" download>BergAttack6 Performance Modpack(NRC)</span>
-            <span class="download-link" href="BergAttack6 Performance.noriskpack" download>BergAttack6 Performance Modpack(NRC)</span>
+            <a class="download-link" href="BergAttack6.noriskpack" download2>BergAttack6 Modpack (NRC)</a>
+            <a class="download-link" href="BergAttack6 Performance.noriskpack" download>BergAttack6 Performance Modpack(NRC)</a>
+            <a class="download-link" href="BergAttack6 Performance.noriskpack" download>BergAttack6 Performance Modpack(NRC)</a>
+
+            <button class="download-link" id="openDownload">Download Modpack for Version</button>
+
 
           </div>
+                <dialog id="downloadhelper">
+                    <h2 id="title">Title</h2>
+                    <button id="o1">Opion1</button>
+                    <button id="o2">Option2</button>
+                    <button id="o3">Option3</button>
+                    <button id="o4">Option4</button>
+                    <button id="o5">Option5</button>
+                    <button id="o6">Option6</button>
+
+                </dialog>
         </main>
+
+        <script>
+            const pathParts = [];
+
+            const title = document.getElementById("title");
+            const option1 = document.getElementById("o1");
+            const option2 = document.getElementById("o2");
+            const option3 = document.getElementById("o3");
+            const option4 = document.getElementById("o4");
+            const option5 = document.getElementById("o5");
+            const option6 = document.getElementById("o6");
+
+            
+            const dialog = document.getElementById("downloadhelper");
+
+        
+
+            let season = 6;
+            let launcher = "Modrinth";
+            let performance = false;
+            let noriskclient = true;
+            let noriskclientMini = false;
+            let essentialmod = true;
+
+            
+
+            function showSeason(){
+                option1.hidden = false
+                option2.hidden = true
+                option3.hidden = true
+                option4.hidden = true
+                option5.hidden = true
+                option6.hidden = true
+
+                title.textContent = "Welche Season?"
+                option1.textContent = "BergAttack6";
+                option1.onclick = () => choosSeason(6);
+
+            }
+
+            function showLauncher(){
+                option1.hidden = false
+                option2.hidden = false
+                option3.hidden = false
+                option4.hidden = true
+                option5.hidden = true
+                option6.hidden = true
+
+                title.textContent = "Welcher Launcher?"
+                option1.textContent = "Modrinth";
+                option1.onclick = () => choosLauncher("Modrinth");
+               
+                option2.textContent = "CurseForge";
+                option2.onclick = () => choosLauncher("CurseForge");
+                option2.disbled = true;
+
+                option3.textContent = "NoriskClientLauncher";
+                option3.onclick = () => choosLauncher("NoriskClient");
+                option3.disbled = true;
+            }
+
+            function showPerfomance(){
+                option1.hidden = false
+                option2.hidden = false
+                option3.hidden = true
+                option4.hidden = true
+                option5.hidden = true
+                option6.hidden = true
+
+                title.textContent = "Guter PC?"
+                option1.textContent = "Ja";
+                option1.onclick = () => choosPerformance(false);
+               
+                option2.textContent = "Nein";
+                option2.onclick = () => choosPerformance(true);
+
+            }
+
+            function showClient(){
+                option1.hidden = false
+                option2.hidden = false
+                option3.hidden = false
+                option4.hidden = false
+                option5.hidden = false
+                option6.hidden = false
+
+                title.textContent = "Welcher Client?"
+
+                option1.textContent = "Norisk Client";
+                option1.onclick = () => choosNRC();
+                
+                option2.textContent = "NoriskClient Mini";
+                option2.onclick = () => choosNRCMini();
+
+                option3.textContent = "Essential Mod";
+                option3.onclick = () => choosEMod();
+
+                option4.textContent = "NoriskClient + Essential";
+                option4.onclick = () => choosBoth();
+
+                option5.textContent = "Mini NoriskClient + Essential";
+                option5.onclick = () => choosBothMini();
+
+                option6.textContent = "Kein";
+                option6.onclick = () => choosNone();
+            }
+
+
+
+            function choosSeason(seasonNumber){
+                season = seasonNumber;
+                showLauncher()
+            }
+
+            function choosLauncher(launcherName){
+                launcher = launcherName;
+                showPerfomance()
+            }
+
+            function choosPerformance(bool){
+                performance = bool;
+                showClient()
+            }
+
+            function choosNRC(){
+                noriskclient = true;
+                noriskclientMini = false;
+                showDownload()
+
+            }
+
+            function choosNRCMini(){
+                noriskclient = true;
+                noriskclientMini = true;
+                showDownload()
+
+            }
+
+            function choosEMod(){
+                essentialmod = true;
+                showDownload()
+
+            }
+
+            function choosBoth(){
+                essentialmod = true;
+                noriskclient = true;
+                noriskclientMini = false;
+                showDownload()
+
+            }
+
+            function choosBothMini(){
+                essentialmod = true;
+                noriskclient = true;
+                noriskclientMini = true;
+                showDownload()
+
+            }
+
+            function choosNone(){
+                essentialmod = false;
+                noriskclient = false;
+                noriskclientMini = false;
+                showDownload()
+
+            }
+            
+        function showDownload() {
+    const parts = [
+        "Modpacks/",
+        `BergAttack${season}/`,
+        `${launcher}/`,
+        `BergAttack${season}_`,
+        performance ? "Performance" : "Normal"
+    ];
+
+    if (noriskclient) {
+        parts.push(noriskclientMini ? "(NRC-Mini" : "(NRC");
+    }
+
+    if (essentialmod) {
+        parts.push(noriskclient ? "+EMOD)" : "EMOD)");
+    } else if (noriskclient) {
+        parts.push(")");
+    }
+
+    if (launcher === "Modrinth") {
+        parts.push(".mrpack");
+    }
+
+
+    dialog.innerHTML = "";
+
+    const link = document.createElement("a");
+    link.href = parts.join("");
+    link.textContent = "Modpack herunterladen";
+    link.className = "download-link";
+    link.setAttribute("download", "");
+
+    // Dialoginhalt gezielt aktualisieren, statt die Auswahlbuttons zu löschen
+    title.textContent = "Dein Modpack ist bereit";
+    [option1, option2, option3, option4, option5, option6].forEach(button => {
+        button.hidden = true;
+    });
+
+    dialog.appendChild(link);
+}
+
+            document.getElementById("openDownload").addEventListener("click", () => {
+                showSeason();
+                dialog.showModal();
+            });
+
+        </script>
 
 </body>
 </html>
